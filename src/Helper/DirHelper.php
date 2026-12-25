@@ -49,7 +49,10 @@ class DirHelper
         $files = array_diff(scandir($dir), ['.', '..']);
         foreach ($files as $file) {
             $path = "{$dir}/{$file}";
-            is_dir($path) ? self::removeDirRecursive($path) : unlink($path);
+            // A link is removed itself and never entered: is_dir() follows it,
+            // and what it points at, somewhere outside the tree, would be
+            // emptied in its place.
+            is_dir($path) && ! is_link($path) ? self::removeDirRecursive($path) : unlink($path);
         }
         rmdir($dir);
     }
