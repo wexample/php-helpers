@@ -1,6 +1,6 @@
 # php_helpers
 
-Version: 8.1.0
+Version: 8.2.0
 
 Various helpers
 
