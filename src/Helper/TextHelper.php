@@ -465,6 +465,12 @@ class TextHelper
     ): string {
         $info = pathinfo($filePath);
 
+        // Without extension there is nothing to trim: cutting at the last dot
+        // anyway would take the name itself, or cut at a directory's dot.
+        if (! isset($info['extension'])) {
+            return $filePath;
+        }
+
         return TextHelper::trimLastChunk(
             $filePath,
             FileHelper::EXTENSION_SEPARATOR . $info['extension']

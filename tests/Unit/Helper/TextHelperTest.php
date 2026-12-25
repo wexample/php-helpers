@@ -34,6 +34,14 @@ class TextHelperTest extends TestCase
         $this->assertSame('file', TextHelper::trimExtension('file.txt'));
     }
 
+    public function testAPathWithoutExtensionIsLeftAsItIs(): void
+    {
+        $this->assertSame('README', TextHelper::trimExtension('README'));
+        // The dot of a directory is not the file's.
+        $this->assertSame('/path.d/file', TextHelper::trimExtension('/path.d/file'));
+        $this->assertSame('/path.d/file', TextHelper::trimExtension('/path.d/file.txt'));
+    }
+
     public function testPrefixAndSuffixAreRemovedOnlyAtTheirEnd(): void
     {
         $this->assertSame('name', TextHelper::removePrefix('prefix.name', 'prefix.'));
