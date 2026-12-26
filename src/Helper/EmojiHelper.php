@@ -10,7 +10,7 @@ class EmojiHelper
      * the invisible characters joining them (zero-width joiner, variation
      * selectors), and a keycap with the digit it draws.
      */
-    private const string EMOJI_PATTERN = '/[0-9#*]\x{FE0F}?\x{20E3}|(?![\x{A9}\x{AE}\x{2122}])\p{Extended_Pictographic}|[\x{1F1E6}-\x{1F1FF}\x{1F3FB}-\x{1F3FF}\x{200D}\x{FE0E}\x{FE0F}\x{20E3}]/u';
+    private const string EMOJI = '(?:[0-9#*]\x{FE0F}?\x{20E3}|(?![\x{A9}\x{AE}\x{2122}])\p{Extended_Pictographic}|[\x{1F1E6}-\x{1F1FF}\x{1F3FB}-\x{1F3FF}\x{200D}\x{FE0E}\x{FE0F}\x{20E3}])';
 
     final public const EMOJI_MAP = [
         'o/' => '👋',
@@ -168,12 +168,17 @@ class EmojiHelper
 
     /**
      * The text without its emojis, the spaces they stood between made one:
-     * `🌍 Votre site 🚀 consomme` reads `Votre site consomme`. The line breaks
-     * stay where they were.
+     * `🌍 Votre site 🚀 consomme` reads `Votre site consomme`, and `rangé 🧹,`
+     * reads `rangé,` — the space before an emoji goes with it when a comma or
+     * a full stop follows. The line breaks stay where they were.
      */
     public static function removeEmojis(string $text): string
     {
-        $text = (string) preg_replace(self::EMOJI_PATTERN, '', $text);
+        $text = (string) preg_replace(
+            ['/[ \t]+'.self::EMOJI.'+(?=[,.…)])/u', '/'.self::EMOJI.'/u'],
+            '',
+            $text
+        );
 
         return (string) preg_replace(['/[ \t]{2,}/', '/^[ \t]+|[ \t]+$/m'], [' ', ''], $text);
     }

@@ -13,6 +13,7 @@ class EmojiHelperTest extends TestCase
     {
         $this->assertSame('Votre site consomme trop ?', EmojiHelper::removeEmojis('🌍 Votre site 🚀 consomme trop ?'));
         $this->assertSame("Ma règle d’or\nUn conseil", EmojiHelper::removeEmojis("❤️ Ma règle d’or\n💬 Un conseil"));
+        $this->assertSame('Un bureau bien rangé, pour un esprit allégé.', EmojiHelper::removeEmojis('Un bureau bien rangé 🧹, pour un esprit allégé 🧘.'));
     }
 
     public function testComposedEmojisGoWhole(): void
